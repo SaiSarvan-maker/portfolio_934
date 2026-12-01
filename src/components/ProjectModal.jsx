@@ -15,7 +15,7 @@ export default function ProjectModal({ project, onClose }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '24px',
+          padding: '12px',
           background: 'rgba(11, 13, 20, 0.9)',
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)'
@@ -34,7 +34,7 @@ export default function ProjectModal({ project, onClose }) {
             width: '100%',
             maxHeight: '90vh',
             overflowY: 'auto',
-            padding: '36px',
+            padding: 'clamp(18px, 4vw, 36px)',
             position: 'relative',
             background: '#131722',
             borderColor: 'rgba(229, 184, 105, 0.3)'
@@ -80,7 +80,7 @@ export default function ProjectModal({ project, onClose }) {
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '2.2rem',
+                fontSize: 'clamp(1.55rem, 5vw, 2.2rem)',
                 fontWeight: 800,
                 color: '#FAF9F6',
                 marginTop: '6px',
@@ -181,17 +181,18 @@ export default function ProjectModal({ project, onClose }) {
               gap: '16px'
             }}
           >
-            <a
-              href={project.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-studio-secondary"
-              style={{ padding: '10px 20px', fontSize: '0.85rem' }}
-              data-cursor="GITHUB"
-            >
-              <Github size={16} />
-              <span>GITHUB REPOSITORY</span>
-            </a>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              {project.links.github && (
+                <a href={project.links.github} target="_blank" rel="noreferrer" className="btn-studio-secondary" style={{ padding: '10px 20px', fontSize: '0.85rem' }} data-cursor="GITHUB">
+                  <Github size={16} /><span>GITHUB REPOSITORY</span>
+                </a>
+              )}
+              {project.links.demo && (
+                <a href={project.links.demo} target="_blank" rel="noreferrer" className="btn-studio-secondary" style={{ padding: '10px 20px', fontSize: '0.85rem' }} data-cursor="LIVE">
+                  <span>OPEN LIVE PROJECT</span>
+                </a>
+              )}
+            </div>
 
             <button onClick={onClose} className="btn-studio-primary" style={{ padding: '10px 24px', fontSize: '0.85rem' }}>
               <span>CLOSE CASE STUDY</span>

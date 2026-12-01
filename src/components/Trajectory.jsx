@@ -1,11 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Award, TrendingUp, MessageSquareQuote } from 'lucide-react';
+import { ShieldCheck, Award, TrendingUp } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import TiltCard from './TiltCard';
 
 export default function Trajectory() {
-  const { trajectory, certifications, testimonials } = portfolioData;
+  const { trajectory, certifications } = portfolioData;
 
   return (
     <section id="trajectory" className="section-padding" style={{ position: 'relative' }}>
@@ -13,12 +13,12 @@ export default function Trajectory() {
         
         {/* Section Header */}
         <div style={{ marginBottom: '64px' }}>
-          <span className="section-badge">CHAPTER 05 // TRAJECTORY &amp; PROOF</span>
+          <span className="section-badge">04 // EXPERIENCE &amp; LEARNING</span>
           <h2 className="section-title">
-            Trajectory &amp; <span className="text-gold">Certifications</span>
+            Progress through <span className="text-gold">building and learning</span>
           </h2>
           <p className="section-description">
-            Tracking growth momentum from student explorer to high-impact software engineer.
+            A short timeline of my education, project work, and the areas I am continuing to develop.
           </p>
         </div>
 
@@ -128,7 +128,7 @@ export default function Trajectory() {
           </div>
         </div>
 
-        {/* 2. Verified Industry Certifications */}
+        {/* 2. Certifications &amp; Structured Learning */}
         <div style={{ marginBottom: '64px' }}>
           <h3
             style={{
@@ -143,7 +143,7 @@ export default function Trajectory() {
             }}
           >
             <ShieldCheck size={22} color="#E5B869" />
-            <span>Verified Industry Certifications</span>
+            <span>Certifications &amp; Structured Learning</span>
           </h3>
 
           <div
@@ -223,15 +223,34 @@ export default function Trajectory() {
                       {cert.issuer}
                     </div>
 
+                    {cert.date && (
+                      <div style={{ color: '#CBD5E1', fontSize: '0.8rem', marginBottom: '8px' }}>
+                        {cert.date}
+                      </div>
+                    )}
+
                     <p
-                      style={{
-                        color: 'var(--text-secondary)',
-                        fontSize: '0.875rem',
-                        lineHeight: 1.5
-                      }}
+                      style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', lineHeight: 1.5 }}
                     >
                       {cert.description}
                     </p>
+
+                    {cert.certificateId && (
+                      <div style={{ color: '#94A3B8', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', marginTop: '12px' }}>
+                        Certificate ID: {cert.certificateId}
+                      </div>
+                    )}
+
+                    {cert.certificateUrl && (
+                      <a
+                        href={cert.certificateUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '16px', color: '#E5B869', fontSize: '0.85rem', fontWeight: 600, textDecoration: 'none' }}
+                      >
+                        View certificate <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
                   </div>
                 </TiltCard>
               </motion.div>
@@ -239,27 +258,6 @@ export default function Trajectory() {
           </div>
         </div>
 
-        {/* 3. Testimonials Placeholder Box */}
-        <div>
-          <TiltCard cursorText="REVIEWS">
-            <div
-              style={{
-                padding: '32px',
-                textAlign: 'center',
-                borderStyle: 'dashed',
-                borderColor: 'rgba(255, 255, 255, 0.15)'
-              }}
-            >
-              <MessageSquareQuote size={28} color="#E5B869" style={{ margin: '0 auto 12px auto' }} />
-              <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: '#FAF9F6', marginBottom: '8px' }}>
-                Testimonials &amp; Endorsements
-              </h4>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', maxWidth: '540px', margin: '0 auto' }}>
-                {testimonials.placeholderNotice}
-              </p>
-            </div>
-          </TiltCard>
-        </div>
 
       </div>
     </section>

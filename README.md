@@ -1,94 +1,53 @@
-# Ch Sai Sarvan — Cinematic Portfolio (Obsidian Core Edition)
+# Sarvan Challa — Portfolio V2
 
-A cinematic, story-driven portfolio web application for **Ch Sai Sarvan**, an AI & Data Science engineering student. Designed with React, Three.js (@react-three/fiber), Framer Motion, and custom Vanilla CSS design tokens.
+A React + Vite portfolio for **Challa T Sri Rama Chandra Sai Sarvan**, a second-year B.Tech Artificial Intelligence & Data Science student at Parul University. The portfolio focuses on evidence-backed product work, software engineering, data analytics, and applied AI experimentation.
 
----
+## Featured work
 
-## 🚀 Features
+- **Detsbee** — deployed full-stack product with PostgreSQL, authentication, API integration tests, and signed Android release artifacts.
+- **E-commerce Analytics** — Python/Pandas analysis of 99,441 orders and customer/revenue KPIs.
+- **LogiLens** — Python-based audit and validation scripts for a 2,000-row shipment dataset.
+- **Jarvis Assistant** — local voice capture and faster-whisper transcription prototype.
+- **FinWing** — early-stage mobile finance product concept and Expo/TypeScript scaffold.
+- **PhishShield AI** — hackathon concept exploring WHOIS-based phishing-domain signals.
+- **Aegis AI** — adaptive-learning system architecture and prototype work.
 
-- **3D Evolution Scene ("The Evolution Axis")**: Morphing point-cloud nucleus rendered in Three.js with mouse tilting and scroll-driven camera movements.
-- **Cinematic Boot Sequence**: Custom terminal preloader simulating system initialization.
-- **Chapter-Driven Narrative Structure**:
-  1. **Cold Open (Hero)**: High-impact positioning & live telemetry metrics.
-  2. **Origin**: Interactive milestone timeline depicting Sarvan's self-taught journey from zero to builder.
-  3. **Capabilities**: Evidence-based capability matrix with interactive tabbed filters (Programming, Web Dev, Data Science, AI Engineering).
-  4. **Body of Work**: Structured project chapters (START PACK, FinWing, Jarvis Lite) with interactive case study modals (Problem → Thinking → Building → Outcome → Learning).
-  5. **Trajectory & Proof**: Growth momentum timeline and verified certifications (Red Hat Academy, freeCodeCamp, EthnoTech).
-  6. **Closing Scene**: Interactive contact form with confetti trigger, direct email/phone links, and social connections.
+Project stages are explicitly labelled so shipped work, completed analysis, and early prototypes are not presented as equivalent.
 
----
+## Tech stack
 
-## 🛠️ Tech Stack
+- React 18 + Vite
+- Three.js / React Three Fiber for the ambient 3D background
+- Framer Motion for motion and transitions
+- Lucide React icons
+- Custom CSS design system
 
-- **Framework**: React 18 + Vite
-- **3D Graphics**: Three.js, `@react-three/fiber`, `@react-three/drei`
-- **Animations**: `framer-motion`, `canvas-confetti`
-- **Icons**: `lucide-react`
-- **Styling**: Vanilla CSS Design System with CSS Tokens (`src/index.css`)
-
----
-
-## 📖 How to Update & Add New Projects (CMS Data Guide)
-
-All content, project details, skills, certifications, and contact information are decoupled from UI components and stored in `src/data/portfolioData.js`.
-
-### Adding a New Project
-
-1. Open `src/data/portfolioData.js`.
-2. Locate the `projects` array.
-3. Append a new project object using the schema below:
-
-```javascript
-{
-  id: "new-project-id",
-  title: "PROJECT TITLE",
-  subtitle: "One-line subtitle",
-  tagline: "Short impact summary sentence.",
-  role: "Founder / Lead Developer",
-  timeline: "2026",
-  category: "AI & Software",
-  problem: "Detailed explanation of the challenge faced by users.",
-  thinking: "Product architecture and UX decisions.",
-  building: "Tech implementation, frameworks, and APIs used.",
-  outcome: "Current status, achievements, or user impact.",
-  learning: "Key technical takeaways and engineering insights gained.",
-  techStack: ["React", "Python", "FastAPI"],
-  metricsPlaceholder: {
-    status: "Active / Shipped",
-    stage: "V1 Production",
-    keyFeatures: ["Feature 1", "Feature 2", "Feature 3"]
-  },
-  links: {
-    demo: "https://your-demo-link.com", // Or null
-    github: "https://github.com/SaiSarvan-maker/repo-name",
-    paper: null
-  }
-}
-```
-
-4. Save the file. The portfolio will automatically update and render your new project card and case study modal!
-
-### Updating Resume
-
-To link your PDF resume:
-1. Place your `resume.pdf` file into the `public/` directory.
-2. In `src/data/portfolioData.js`, update `contact.resumeUrl`:
-   ```javascript
-   resumeUrl: "/resume.pdf",
-   resumeAvailable: true
-   ```
-
----
-
-## 💻 Local Development Setup
+## Run locally
 
 ```bash
-# Install dependencies
-npm install
-
-# Run Vite dev server
+npm ci
 npm run dev
-
-# Build production bundle
-npm run build
 ```
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Update content
+
+Portfolio content lives in `src/data/portfolioData.js`. Update identity, contact details, skills, project case studies, proof points, certifications, and timeline there.
+
+### Add a project
+
+Add an object to `projects` using the existing schema: `id`, `title`, `subtitle`, `tagline`, `role`, `timeline`, `category`, `problem`, `thinking`, `building`, `outcome`, `learning`, `techStack`, `metricsPlaceholder`, and `links`. Set `demo` or `github` to `null` if no public link is available. Do not add unverified metrics or imply that a prototype is production-ready.
+
+### Resume
+
+The current HCLTech internship resume is stored at `public/resume.pdf`. The navbar and contact-section resume links open the PDF in a new browser tab. To update it, replace `public/resume.pdf` and keep `contact.resumeUrl` set to `'/resume.pdf'` in `src/data/portfolioData.js`.
+
+## Deployment
+
+The canonical portfolio URL is configured as `https://saisarvan934.dpdns.org/` in `index.html`. Deploy the built `dist/` directory using the hosting provider connected to the domain.

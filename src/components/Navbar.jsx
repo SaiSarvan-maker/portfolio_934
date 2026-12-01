@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, FileText } from 'lucide-react';
+import { portfolioData } from '../data/portfolioData';
 
 export default function Navbar() {
+  const { identity, contact } = portfolioData;
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -15,10 +17,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: 'Origin', href: '#origin' },
-    { name: 'Capabilities', href: '#capabilities' },
+    { name: 'About', href: '#origin' },
+    { name: 'Skills', href: '#capabilities' },
     { name: 'Projects', href: '#projects' },
-    { name: 'Trajectory', href: '#trajectory' },
+    { name: 'Journey', href: '#trajectory' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -73,7 +75,7 @@ export default function Navbar() {
                 letterSpacing: '-0.02em'
               }}
             >
-              SARVAN
+              SARVAN CHALLA
             </span>
             <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#E5B869' }} />
           </a>
@@ -122,13 +124,17 @@ export default function Navbar() {
               className="desktop-status"
             >
               <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#E5B869' }} />
-              <span>AVAILABLE FOR ROLES</span>
+              <span>OPEN TO INTERNSHIPS</span>
             </div>
 
             {/* Resume Button Space */}
-            <button
-              onClick={() => alert("Resume Space Placeholder: Resume will be linked here shortly!")}
+            <a
+              href={contact.resumeUrl || `mailto:${contact.email}?subject=${encodeURIComponent('Request for resume - ' + identity.name)}`}
+              target={contact.resumeUrl ? '_blank' : undefined}
+              rel={contact.resumeUrl ? 'noreferrer' : undefined}
               data-cursor="RESUME"
+              aria-label={contact.resumeUrl ? 'Open resume PDF in a new tab' : 'Request resume by email'}
+              className="nav-resume-link"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -142,6 +148,7 @@ export default function Navbar() {
                 fontFamily: 'var(--font-display)',
                 fontWeight: 600,
                 cursor: 'pointer',
+                textDecoration: 'none',
                 transition: 'all 0.2s ease'
               }}
               onMouseEnter={(e) => {
@@ -154,8 +161,8 @@ export default function Navbar() {
               }}
             >
               <FileText size={14} />
-              <span>RESUME</span>
-            </button>
+              <span className="nav-resume-label">{contact.resumeUrl ? 'VIEW RESUME' : 'REQUEST RESUME'}</span>
+            </a>
 
             {/* Mobile Toggle */}
             <button
@@ -216,6 +223,10 @@ export default function Navbar() {
       </div>
 
       <style>{`
+        @media (max-width: 767px) {
+          .nav-resume-link { padding: 9px !important; }
+          .nav-resume-label { display: none; }
+        }
         @media (min-width: 768px) {
           .desktop-nav { display: flex !important; }
           .desktop-status { display: flex !important; }

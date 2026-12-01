@@ -40,7 +40,7 @@ export default function Preloader({ onComplete }) {
       {/* Top Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span style={{ fontSize: '0.85rem', color: '#E5B869', fontFamily: 'var(--font-mono)', letterSpacing: '0.08em' }}>
-          CH SAI SARVAN
+          SARVAN CHALLA
         </span>
         <span style={{ fontSize: '0.8rem', color: '#64748B', fontFamily: 'var(--font-mono)' }}>
           EDITION 2026
@@ -59,7 +59,7 @@ export default function Preloader({ onComplete }) {
             marginBottom: '14px'
           }}
         >
-          CREATIVE <span style={{ color: '#E5B869' }}>ENGINEER</span>
+          BUILDING <span style={{ color: '#E5B869' }}>WITH INTENT</span>
         </h1>
         <p style={{ fontFamily: 'var(--font-body)', color: '#94A3B8', fontSize: '1.1rem' }}>
           AI &amp; Data Science Engineering Portfolio
@@ -69,7 +69,7 @@ export default function Preloader({ onComplete }) {
       {/* Bottom Progress Counter */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <span style={{ fontSize: '0.8rem', color: '#64748B', fontFamily: 'var(--font-mono)' }}>
-          INITIALIZING EXPERIENCES
+          LOADING PORTFOLIO
         </span>
         <span
           style={{

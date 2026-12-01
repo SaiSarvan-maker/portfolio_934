@@ -10,25 +10,25 @@ export default function Capabilities() {
 
   const categories = [
     { id: 'all', label: 'All Capabilities', icon: Layers },
-    { id: 'programming', label: 'Programming Foundations', icon: Code2 },
-    { id: 'development', label: 'Full-Stack Web', icon: Wrench },
+    { id: 'programming', label: 'Programming', icon: Code2 },
+    { id: 'development', label: 'Development', icon: Wrench },
     { id: 'dataScience', label: 'Data Science & Analytics', icon: Database },
-    { id: 'aiSkills', label: 'AI Engineering', icon: Brain },
+    { id: 'aiSkills', label: 'AI & LLM Workflows', icon: Brain },
   ];
 
   const getFilteredSkills = () => {
     let result = [];
     if (activeTab === 'all' || activeTab === 'programming') {
-      result.push(...skills.programming.map(s => ({ ...s, cat: 'Programming Foundations', catId: 'programming' })));
+      result.push(...skills.programming.map(s => ({ ...s, cat: 'Programming', catId: 'programming' })));
     }
     if (activeTab === 'all' || activeTab === 'development') {
-      result.push(...skills.development.map(s => ({ ...s, cat: 'Full-Stack Web Dev', catId: 'development' })));
+      result.push(...skills.development.map(s => ({ ...s, cat: 'Full-Stack Development', catId: 'development' })));
     }
     if (activeTab === 'all' || activeTab === 'dataScience') {
       result.push(...skills.dataScience.map(s => ({ ...s, cat: 'Data Science & Analytics', catId: 'dataScience' })));
     }
     if (activeTab === 'all' || activeTab === 'aiSkills') {
-      result.push(...skills.aiSkills.map(s => ({ ...s, cat: 'AI Engineering', catId: 'aiSkills' })));
+      result.push(...skills.aiSkills.map(s => ({ ...s, cat: 'AI & LLM Workflows', catId: 'aiSkills' })));
     }
     return result;
   };
@@ -39,12 +39,12 @@ export default function Capabilities() {
         
         {/* Section Header */}
         <div style={{ marginBottom: '48px' }}>
-          <span className="section-badge">CHAPTER 03 // CAPABILITY MATRIX</span>
+          <span className="section-badge">02 // TECHNICAL TOOLKIT</span>
           <h2 className="section-title">
-            Engineering &amp; <span className="text-gold">AI Evidence</span>
+            Tools I use to <span className="text-gold">build and analyse</span>
           </h2>
           <p className="section-description">
-            Evidence-based capabilities spanning algorithmic foundations, web development, data analysis, and agentic AI workflows.
+            A practical mix of programming, full-stack development, data analysis, and applied AI experimentation. I distinguish hands-on work from areas I am actively learning.
           </p>
         </div>
 
@@ -199,10 +199,10 @@ export default function Capabilities() {
             >
               <div>
                 <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: '#FAF9F6', marginBottom: '4px' }}>
-                  Primary Development Stack &amp; Tooling
+                  Tools in my workflow
                 </h4>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-                  Leveraged daily for high-speed project iteration and production software architecture.
+                  Tools used across development, deployment, mobile prototyping, and local AI experiments.
                 </p>
               </div>
 
